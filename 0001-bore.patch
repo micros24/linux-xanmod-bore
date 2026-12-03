@@ -59,7 +59,7 @@ index 8b3d47a325..896f42564b 100644
  struct task_struct {
  #ifdef CONFIG_THREAD_INFO_IN_TASK
  	/*
-@@ -893,6 +919,9 @@ struct task_struct {
+@@ -895,6 +921,9 @@ struct task_struct {
  #ifdef CONFIG_SCHED_CLASS_EXT
  	struct sched_ext_entity		scx;
  #endif
@@ -223,7 +223,7 @@ index 416758c8a3..835f155bb0 100644
  #include <trace/events/sched.h>
  
  #define CREATE_TRACE_POINTS
-@@ -2475,6 +2479,11 @@ __latent_entropy struct task_struct *copy_process(
+@@ -2484,6 +2488,11 @@ __latent_entropy struct task_struct *copy_process(
  	p->start_time = ktime_get_ns();
  	p->start_boottime = ktime_get_boottime_ns();
  
@@ -235,7 +235,7 @@ index 416758c8a3..835f155bb0 100644
  	/*
  	 * Make it visible to the rest of the system, but dont wake it up yet.
  	 * Need tasklist lock for parent etc handling!
-@@ -2560,7 +2569,11 @@ __latent_entropy struct task_struct *copy_process(
+@@ -2575,7 +2584,11 @@ __latent_entropy struct task_struct *copy_process(
  							 p->real_parent->signal->is_child_subreaper;
  			if (clone_flags & CLONE_AUTOREAP)
  				p->signal->autoreap = 1;
@@ -852,7 +852,7 @@ index b998ef6b87..a85267034c 100644
  EXPORT_TRACEPOINT_SYMBOL_GPL(ipi_send_cpu);
  EXPORT_TRACEPOINT_SYMBOL_GPL(ipi_send_cpumask);
  
-@@ -1533,7 +1537,11 @@ int tg_nop(struct task_group *tg, void *data)
+@@ -1536,7 +1540,11 @@ int tg_nop(struct task_group *tg, void *data)
  
  void set_load_weight(struct task_struct *p, bool update_load)
  {
@@ -864,7 +864,7 @@ index b998ef6b87..a85267034c 100644
  	struct load_weight lw;
  
  	if (task_has_idle_policy(p)) {
-@@ -8993,6 +9001,10 @@ void __init sched_init(void)
+@@ -9011,6 +9019,10 @@ void __init sched_init(void)
  	BUG_ON(!sched_class_above(&ext_sched_class, &idle_sched_class));
  #endif
  
@@ -1155,7 +1155,7 @@ index ade1eceb39..fb694b6fb3 100644
  	/*
  	 * If the fair_server is active, we need to account for the
  	 * fair_server time whether or not the task is running on
-@@ -5000,8 +5079,22 @@ unsigned long __calc_prop_weight(struct cfs_rq *cfs_rq, struct sched_entity *se,
+@@ -5003,8 +5082,22 @@ unsigned long __calc_prop_weight(struct cfs_rq *cfs_rq, struct sched_entity *se,
  	return max(weight, MIN_SHARES);
  }
  
@@ -1178,7 +1178,7 @@ index ade1eceb39..fb694b6fb3 100644
  {
  	struct sched_entity *se = &p->se;
  	unsigned long weight = NICE_0_LOAD;
-@@ -6382,14 +6475,13 @@ void __setparam_fair(struct task_struct *p, const struct sched_attr *attr)
+@@ -6385,14 +6478,13 @@ void __setparam_fair(struct task_struct *p, const struct sched_attr *attr)
  static void
  place_entity(struct cfs_rq *cfs_rq, struct sched_entity *se, int flags)
  {
@@ -1194,7 +1194,7 @@ index ade1eceb39..fb694b6fb3 100644
  
  	if (flags & ENQUEUE_QUEUED)
  		nr_queued -= 1;
-@@ -6512,7 +6604,18 @@ place_entity(struct cfs_rq *cfs_rq, struct sched_entity *se, int flags)
+@@ -6515,7 +6607,18 @@ place_entity(struct cfs_rq *cfs_rq, struct sched_entity *se, int flags)
  		se->rel_deadline = 0;
  		return;
  	}
@@ -1214,7 +1214,7 @@ index ade1eceb39..fb694b6fb3 100644
  	/*
  	 * When joining the competition; the existing tasks will be,
  	 * on average, halfway through their slice, as such start tasks
-@@ -6521,10 +6624,24 @@ place_entity(struct cfs_rq *cfs_rq, struct sched_entity *se, int flags)
+@@ -6524,10 +6627,24 @@ place_entity(struct cfs_rq *cfs_rq, struct sched_entity *se, int flags)
  	if (sched_feat(PLACE_DEADLINE_INITIAL) && (flags & ENQUEUE_INITIAL))
  		vslice /= 2;
  
@@ -1239,7 +1239,7 @@ index ade1eceb39..fb694b6fb3 100644
  }
  
  static void check_enqueue_throttle(struct cfs_rq *cfs_rq);
-@@ -8132,7 +8249,7 @@ static int choose_idle_cpu(int cpu, struct task_struct *p)
+@@ -8135,7 +8232,7 @@ static int choose_idle_cpu(int cpu, struct task_struct *p)
  }
  
  static void
@@ -1248,7 +1248,7 @@ index ade1eceb39..fb694b6fb3 100644
  {
  	/*
  	 * se->sched_delayed should imply: se->on_rq == 1.
-@@ -8146,7 +8263,13 @@ requeue_delayed_entity(struct cfs_rq *cfs_rq, struct sched_entity *se)
+@@ -8149,7 +8266,13 @@ requeue_delayed_entity(struct cfs_rq *cfs_rq, struct sched_entity *se)
  		cfs_rq->h_nr_queued--;
  		if (se != cfs_rq->curr)
  			__dequeue_entity(cfs_rq, se);
@@ -1263,7 +1263,7 @@ index ade1eceb39..fb694b6fb3 100644
  		if (se != cfs_rq->curr)
  			__enqueue_entity(cfs_rq, se);
  		cfs_rq->h_nr_queued++;
-@@ -8234,7 +8357,7 @@ enqueue_task_fair(struct rq *rq, struct task_struct *p, int flags)
+@@ -8237,7 +8360,7 @@ enqueue_task_fair(struct rq *rq, struct task_struct *p, int flags)
  	update_curr_eevdf(cfs_rq);
  
  	if (flags & ENQUEUE_DELAYED) {
@@ -1272,7 +1272,7 @@ index ade1eceb39..fb694b6fb3 100644
  		return;
  	}
  
-@@ -8254,7 +8377,7 @@ enqueue_task_fair(struct rq *rq, struct task_struct *p, int flags)
+@@ -8257,7 +8380,7 @@ enqueue_task_fair(struct rq *rq, struct task_struct *p, int flags)
  		place_entity(cfs_rq, se, flags);
  
  	if (se->on_rq && se->sched_delayed)
@@ -1281,7 +1281,7 @@ index ade1eceb39..fb694b6fb3 100644
  
  	weight = enqueue_hierarchy(p, flags);
  
-@@ -8424,6 +8547,23 @@ static bool dequeue_task_fair(struct rq *rq, struct task_struct *p, int flags)
+@@ -8427,6 +8550,23 @@ static bool dequeue_task_fair(struct rq *rq, struct task_struct *p, int flags)
  	if (!p->se.sched_delayed)
  		util_est_dequeue(&rq->cfs, p);
  
@@ -1305,7 +1305,7 @@ index ade1eceb39..fb694b6fb3 100644
  	if (!__dequeue_task(rq, p, flags))
  		return false;
  
-@@ -10214,6 +10354,18 @@ static void wakeup_preempt_fair(struct rq *rq, struct task_struct *p, int wake_f
+@@ -10217,6 +10357,18 @@ static void wakeup_preempt_fair(struct rq *rq, struct task_struct *p, int wake_f
  		goto pick;
  	}
  
@@ -1324,7 +1324,7 @@ index ade1eceb39..fb694b6fb3 100644
  	/*
  	 * Ignore wakee preemption on WF_FORK as it is less likely that
  	 * there is shared data as exec often follow fork.
-@@ -10383,16 +10535,25 @@ static void yield_task_fair(struct rq *rq)
+@@ -10386,16 +10538,25 @@ static void yield_task_fair(struct rq *rq)
  	/*
  	 * Are we the only task in the tree?
  	 */
@@ -1350,7 +1350,7 @@ index ade1eceb39..fb694b6fb3 100644
  	/*
  	 * Tell update_rq_clock() that we've just updated,
  	 * so we don't do microscopic update in schedule()
-@@ -15506,6 +15667,9 @@ static void switched_to_fair(struct rq *rq, struct task_struct *p)
+@@ -15538,6 +15699,9 @@ static void switched_to_fair(struct rq *rq, struct task_struct *p)
  	WARN_ON_ONCE(p->se.sched_delayed);
  
  	attach_task_cfs_rq(p);
@@ -1364,7 +1364,7 @@ diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
 index e656c7059b..e8a8f2d2f5 100644
 --- a/kernel/sched/sched.h
 +++ b/kernel/sched/sched.h
-@@ -2301,7 +2301,11 @@ extern int group_balance_cpu(struct sched_group *sg);
+@@ -2322,7 +2322,11 @@ extern int group_balance_cpu(struct sched_group *sg);
  extern void update_sched_domain_debugfs(void);
  extern void dirty_sched_domain_sysctl(int cpu);
  
@@ -1376,7 +1376,7 @@ index e656c7059b..e8a8f2d2f5 100644
  
  static inline const struct cpumask *task_user_cpus(struct task_struct *p)
  {
-@@ -3147,7 +3151,12 @@ static inline void attach_one_task(struct rq *rq, struct task_struct *p)
+@@ -3171,7 +3175,12 @@ static inline void attach_one_task(struct rq *rq, struct task_struct *p)
  extern __read_mostly unsigned int sysctl_sched_nr_migrate;
  extern __read_mostly unsigned int sysctl_sched_migration_cost;
  

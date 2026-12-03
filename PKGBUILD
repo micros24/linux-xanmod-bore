@@ -150,12 +150,12 @@ done
 
 sha256sums=('87363c24f10e06321eb362765521094e94471f6bff8bce2d6b3e40f39f004953' # kernel
             'SKIP'                                                             # kernel signature
-            'a8996c759ae6e239028449f11cf369bf7818f38bb4dc8486915684c51f7e54c9' # xanmod patch
-            'a8b38eb482eb685944757182c4886404abc12703e5e56ec39c7d61298d17d71f' # choose-gcc-optimization.sh
-            '1fcb92a0f4fe3dffacb84cfda422470d2eb4ffde0abea4a50ce0f89fd0eb31b3' # 0001-bore.patch
+            '7a398b1282d4b769d6ae31347dd40b844a37d4a4f748a6a74f5b9096fe81676f' # xanmod patch
+            '23fef50e7faefb3e3082ca601b8178114c31b37720684f84213d65d6d3617353' # 0001-bore.patch
             '1f3258ce1842156fcc35ca4775f6ba50f08f8f339b8cfbc3395949bb0e368872' # 0002-glitched-cfs.patch
             'f573f1812642aa1b944a1d133dd4555427dbe558d012d985a02c364ce7f92299' # 0003-glitched-eevdf-additions.patch
-            '0513b8dfc09396fe57dbaf5687f3acf21b7fd0bf439a52568d2963425b5db9d2' # 0004-o3-optimization.patch
+            'f6fc6fba4d30351c307725a7c485ee269fecbb278636358964657bc6ceb6159b' # 0004-o3-optimization.patch
+            'a8b38eb482eb685944757182c4886404abc12703e5e56ec39c7d61298d17d71f' # choose-gcc-optimization.sh
 )
 
 export KBUILD_BUILD_HOST=${KBUILD_BUILD_HOST:-archlinux}
