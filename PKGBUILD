@@ -93,7 +93,7 @@ if [[ -z "$_makenconfig" ]]; then
 fi
 
 ### IMPORTANT: Do no edit below this line unless you know what you're doing
-pkgbase=linux-xanmod
+pkgbase=linux-xanmod-bore
 _major=7.3
 pkgver=${_major}.7
 _branch=7.x
